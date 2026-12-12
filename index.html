@@ -293,6 +293,20 @@ const SITE = {
 
   projects: [
     {
+      title: "Multimodal Semantic Sensing",
+      kind: "SDR challenge team · UTA × University of Nebraska Omaha",
+      year: "2026–27",
+      viz: "fusion",
+      description: "A real-time situational-awareness system that keeps detecting people when the camera can't see. It fuses video, audio and passive RF sensing, then sends compact event metadata over a dedicated USRP link instead of streaming raw video.",
+      highlights: [
+        "Building the operator dashboard: live detections, per-sensor confidence and link health",
+        "Packet-delivery monitoring for the semantic-communication link",
+        "Testbed bring-up on four NI USRP B210 radios with GNU Radio/UHD, and live-demo prep"
+      ],
+      tech: ["Python", "GNU Radio", "UHD", "USRP B210", "YOLO"],
+      github: "", live: ""
+    },
+    {
       title: "Style Files",
       kind: "Full-stack social app",
       year: "2026",
@@ -381,7 +395,7 @@ const SITE = {
         "Built an acoustic drone classifier (PyTorch, YOLOv8) on 34K clips: 94.8% Top-1, 99.8% Top-5 accuracy across seven classes.",
         "Automated a computer-vision data pipeline that parses and normalizes Scalabel annotations for 11,000+ high-resolution frames.",
         "Benchmarked YOLOv8 Nano, Medium and Large for aerial surveillance, weighing accuracy against compute and inference speed.",
-        "Wrote a socket-based latency monitor for multimedia streams between robots; contributing to a real-time dashboard for a USRP multimodal sensing platform.",
+        "Wrote a socket-based latency monitor for multimedia streams between robots; building the operator dashboard for our SDR challenge team's USRP-based multimodal sensing system.",
         "Integrated ML and reinforcement learning with ROS for autonomous navigation in simulated LIMO Pro environments."
       ]
     },
@@ -410,7 +424,7 @@ const SITE = {
     "Languages": ["Python", "Java", "C++ / C", "SQL", "Kotlin", "JavaScript"],
     "ML & Vision": ["PyTorch", "YOLOv8", "NumPy", "Librosa", "CUDA"],
     "Product": ["React", "React Native", "Expo", "Supabase", "Firebase"],
-    "Robotics & Sim": ["ROS 1", "ROS 2", "Gazebo", "MuJoCo", "NVIDIA Sionna", "Blender"]
+    "Robotics & Sim": ["ROS 1", "ROS 2", "Gazebo", "MuJoCo", "NVIDIA Sionna", "Blender", "GNU Radio", "USRP"]
   }
 };
 </script>
@@ -599,8 +613,24 @@ const SITE = {
       return `<span class="tag">yolov8 · aerial view</span><svg viewBox="0 0 300 190" preserveAspectRatio="xMidYMid slice">${grid}
         <line x1="0" y1="0" x2="300" y2="0" stroke="#ff6a3d" stroke-opacity=".5"><animate attributeName="y1" values="0;190" dur="2.4s" repeatCount="indefinite"/><animate attributeName="y2" values="0;190" dur="2.4s" repeatCount="indefinite"/></line>${b}</svg>`;
     },
+    fusion: () => {
+      const src = [[40,45,"cam"],[40,95,"mic"],[40,145,"rf"]];
+      const fx = 150, fy = 95;
+      const s = src.map(([x,y,l], i) => `
+        <line x1="${x}" y1="${y}" x2="${fx}" y2="${fy}" stroke="#2e2e33" stroke-width="1"/>
+        <circle r="2.5" fill="${i===2?"#8fc8ff":"#ff6a3d"}"><animateMotion dur="1.6s" begin="${(i*0.4).toFixed(1)}s" repeatCount="indefinite" path="M${x},${y} L${fx},${fy}"/></circle>
+        <circle cx="${x}" cy="${y}" r="4.5" fill="#8d8c88"/>
+        <text x="${x-4}" y="${y-10}" font-family="Geist Mono, monospace" font-size="8" fill="#8d8c88">${l}</text>`).join("");
+      const pkts = [0, 0.7, 1.4].map(b => `<rect width="10" height="6" y="92" fill="#ff6a3d"><animate attributeName="x" values="${fx+12};248" dur="2.1s" begin="${b}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.85;1" dur="2.1s" begin="${b}s" repeatCount="indefinite"/></rect>`).join("");
+      return `<span class="tag">fuse → semantic packets → usrp</span><svg viewBox="0 0 300 190" preserveAspectRatio="xMidYMid meet">${s}
+        <line x1="${fx}" y1="${fy}" x2="262" y2="${fy}" stroke="#2e2e33" stroke-width="1" stroke-dasharray="3 4"/>${pkts}
+        <circle cx="${fx}" cy="${fy}" r="8" fill="#ff6a3d"><animate attributeName="r" values="7;10;7" dur="2s" repeatCount="indefinite"/></circle>
+        <line x1="268" y1="${fy+12}" x2="268" y2="${fy-22}" stroke="#ecebe7" stroke-width="1.5"/>
+        <path d="M258,${fy-28} Q268,${fy-38} 278,${fy-28}" fill="none" stroke="#8fc8ff" stroke-width="1"><animate attributeName="stroke-opacity" values="1;0.2;1" dur="1.4s" repeatCount="indefinite"/></path>
+        <path d="M252,${fy-34} Q268,${fy-50} 284,${fy-34}" fill="none" stroke="#8fc8ff" stroke-width="1"><animate attributeName="stroke-opacity" values="0.2;1;0.2" dur="1.4s" repeatCount="indefinite"/></path></svg>`;
+    },
     route: () => {
-      const d = "M30,160 C80,160 70,90 130,95 S190,40 230,60 S270,120 275,40";
+      const d ="M30,160 C80,160 70,90 130,95 S190,40 230,60 S270,120 275,40";
       return `<span class="tag">driver tracking</span><svg viewBox="0 0 300 190" preserveAspectRatio="xMidYMid meet">
         <path d="${d}" fill="none" stroke="#2e2e33" stroke-width="6" stroke-linecap="round"/>
         <path d="${d}" fill="none" stroke="#8fc8ff" stroke-width="1.5" stroke-dasharray="4 6"/>

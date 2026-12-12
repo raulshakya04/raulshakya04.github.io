@@ -30,7 +30,7 @@ This is a simplified 2D version of the ray tracing behind my DT-Radar and RF-Vis
 **Other details**
 - **Ctrl/⌘ + K command palette** with fuzzy filter and keyboard navigation (↑ ↓ Enter Esc).
 - **Scroll-reveal animations** using IntersectionObserver (no scroll listeners doing layout work).
-- **Per-project SVG visuals**: animated spectrogram, follower graph, ray reflections, detection boxes with a scan line, and a GPS route using `animateMotion`.
+- **Per-project SVG visuals**: sensor-fusion pipeline (camera, mic and RF streams merging into packets sent to a USRP antenna), animated spectrogram, follower graph, ray reflections, detection boxes with a scan line, and a GPS route using `animateMotion`.
 - **Open Graph tags** so the link shows a rich preview on LinkedIn, Slack and iMessage.
 - **Responsive** down to 375px; on touch devices the hero hint text changes.
 
