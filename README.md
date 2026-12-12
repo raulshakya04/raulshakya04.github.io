@@ -1,0 +1,48 @@
+# raulshakya04.github.io
+
+My personal site. It's a single HTML file with no framework, no build step and no dependencies.
+
+## Stack
+
+| Layer | What | Why |
+|---|---|---|
+| Markup | Semantic HTML5 | Fast, accessible, works everywhere |
+| Styling | Hand-written CSS: custom properties (design tokens), CSS Grid, Flexbox, scroll-snap, `clamp()` fluid type | Full control over the design, no Tailwind or Bootstrap look |
+| Logic | Vanilla JavaScript (ES2020+) | No React needed for a static page; loads instantly |
+| Graphics | HTML Canvas 2D (hero) + inline SVG with SMIL animation (project visuals) | Interactive and animated without any libraries |
+| Fonts | Instrument Serif (display), Geist (body), Geist Mono (labels) via Google Fonts | Editorial serif + technical mono = "research engineer" |
+| Hosting | GitHub Pages | Free, HTTPS, deploys on `git push` |
+
+## How it works
+
+**Data-driven rendering.** All content lives in one `SITE` object at the top of `index.html`. The script renders every section from it with template literals, and escapes text to prevent HTML injection. To update the site, edit the data and leave the markup alone.
+
+**The hero is a 2D ray tracer** (`frame()` / `cast()` in the script):
+- 160 rays are cast from the transmitter (your cursor) in a full circle.
+- Each ray is intersected against every wall segment using **parametric line–segment intersection**: solve `p + t·d = a + u·(b − a)` and keep the nearest hit with `t > 0` and `0 ≤ u ≤ 1`.
+- At each hit the ray **reflects** off the surface normal: `r = d − 2(d·n)n`, for up to 3 bounces.
+- Energy falls off by 50% per bounce. Direct paths are drawn orange and reflected paths blue, with additive blending (`globalCompositeOperation = "lighter"`) so overlapping rays glow.
+- The transmitter follows the cursor with **linear interpolation** for smoothness. When idle, it moves along a **Lissajous curve**.
+- Performance: it renders at device pixel ratio (capped at 2×), pauses when the hero scrolls off-screen (IntersectionObserver), and respects `prefers-reduced-motion`.
+
+This is a simplified 2D version of the ray tracing behind my DT-Radar and RF-Vision research, which uses NVIDIA Sionna in 3D.
+
+**Other details**
+- **Ctrl/⌘ + K command palette** with fuzzy filter and keyboard navigation (↑ ↓ Enter Esc).
+- **Scroll-reveal animations** using IntersectionObserver (no scroll listeners doing layout work).
+- **Per-project SVG visuals**: animated spectrogram, follower graph, ray reflections, detection boxes with a scan line, and a GPS route using `animateMotion`.
+- **Open Graph tags** so the link shows a rich preview on LinkedIn, Slack and iMessage.
+- **Responsive** down to 375px; on touch devices the hero hint text changes.
+
+## Run locally
+
+```
+python -m http.server 5500
+```
+Then open http://localhost:5500
+
+## Editing
+
+- Content: the `SITE` object at the top of `index.html`
+- Colors: CSS variables in `:root` (`--signal` is the orange accent)
+- Photos: `images/` (keep them under ~200 KB each)
