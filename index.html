@@ -34,7 +34,7 @@
     --max: 1200px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
   body { font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.55; -webkit-font-smoothing: antialiased; }
   a { color: inherit; text-decoration: none; }
   ::selection { background: var(--signal); color: #0b0b0c; }
@@ -220,10 +220,10 @@
   .case-gallery figure { flex: 0 0 auto; width: 220px; scroll-snap-align: start; }
   .case-gallery.wide figure { width: 460px; }
   .case-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
-  .shot { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
-  .shot:hover img { border-color: var(--signal); }
-  .shot .who { position: absolute; top: 8px; left: 8px; font-family: var(--mono); font-size: .62rem; text-transform: uppercase; letter-spacing: .05em; padding: 3px 7px; border-radius: 999px; background: rgba(11,11,12,.85); color: var(--muted); border: 1px solid var(--line-2); }
-  .shot .who.mine { color: var(--bg); background: var(--signal); border-color: var(--signal); }
+  .case-gallery .shot { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+  .case-gallery .shot:hover img { border-color: var(--signal); }
+  .case-gallery .shot .who { position: absolute; top: 8px; left: 8px; font-family: var(--mono); font-size: .62rem; text-transform: uppercase; letter-spacing: .05em; padding: 3px 7px; border-radius: 999px; background: rgba(11,11,12,.85); color: var(--muted); border: 1px solid var(--line-2); }
+  .case-gallery .shot .who.mine { color: var(--bg); background: var(--signal); border-color: var(--signal); }
   .lightbox { position: fixed; inset: 0; z-index: 120; background: rgba(0,0,0,.92); display: none; align-items: center; justify-content: center; gap: 16px; padding: 24px; }
   .lightbox.open { display: flex; }
   .lightbox figure { display: flex; flex-direction: column; align-items: center; gap: 12px; max-height: 100%; }
@@ -441,6 +441,7 @@ const SITE = {
       tech: ["Python", "PyTorch", "YOLOv8", "Librosa", "ROS 2", "Gazebo", "TorchScript", "Grad-CAM"],
       github: "", live: "",
       detail: {
+        cta: "See the research",
         meta: [["Lab", "TWiST Lab · UT Arlington"], ["Program", "CSE REU, Summer + Fall 2026"], ["Mentor", "Dr. Debashri Roy"], ["Stack", "PyTorch · ROS 2 Jazzy · Gazebo"]],
         wideGallery: true,
         gallery: [
@@ -815,7 +816,8 @@ const SITE = {
       for (let i = 0; i < 36; i++) {
         const d = (Math.sin(i * 1.7) * 0.5 + 0.5) * 1.2;
         const dur = 0.7 + ((i * 37) % 10) / 12;
-        bars += `<i style="animation-delay:-${d.toFixed(2)}s;animation-duration:${dur.toFixed(2)}s"></i>`;
+        const h = 45 + Math.round((Math.sin(i * 0.45) * 0.5 + 0.5) * 55);
+        bars += `<i style="height:${h}%;animation-delay:-${d.toFixed(2)}s;animation-duration:${dur.toFixed(2)}s"></i>`;
       }
       return `<span class="tag">mel-spectrogram · live</span><div class="spectro">${bars}</div>`;
     },
@@ -906,7 +908,7 @@ const SITE = {
           ${p.live ? `<a href="${esc(p.live)}" target="_blank" rel="noopener">${p.live.includes("arxiv") ? "Paper" : "Live"} ↗</a>` : ""}
         </div>` : ""}
       </div>
-      <div class="viz">${VIZ[p.viz] ? VIZ[p.viz]() : ""}${p.detail ? `<span class="viz-cta">See the app →</span>` : ""}</div>
+      <div class="viz">${VIZ[p.viz] ? VIZ[p.viz]() : ""}${p.detail ? `<span class="viz-cta">${esc(p.detail.cta || "See the app")} →</span>` : ""}</div>
     </article>`).join("");
 
   $("pubs").innerHTML = S.publications.map(p => {
