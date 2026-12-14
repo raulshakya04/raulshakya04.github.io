@@ -33,6 +33,8 @@ This is a simplified 2D version of the ray tracing behind my DT-Radar and RF-Vis
 - Cards with a case study get an orange "View case study & screenshots" button and a "See the app" tag on their animation, and the whole card is clickable.
 - To add a case study for another project, give it a `slug` and a `detail` object (`meta`, `gallery`, `sections`, `links`) and put its images in `images/projects/<slug>/`.
 
+Set `wideGallery: true` in a project's `detail` for landscape images such as charts; the gallery then uses wider slots. The Drone Acoustic Classifier case study uses it. Its figures come from the REU results archive (training logs, few-shot, open-set, forgetting, Grad-CAM and noise experiments, plus the ROS 2 / Gazebo robot demo). The summer confusion matrix is left out because it's from a run whose accuracy differs from the published 94.8%.
+
 The MavRides screenshots were taken from the real Android app running on the Android Studio emulator, driven over `adb` (tap by on-screen text from `uiautomator dump`, capture with `screencap`). For those shots the app was pointed at the Firebase Local Emulator Suite (Auth + Realtime Database) filled with made-up users, rides, reviews and posts, so nothing touched the real project. Address search needs Places billing, so pick-up and destination were filled in by a screenshot-only build change. The birthday in Settings and the third-party car art on Find a Ride are blurred.
 
 The Style Files screenshots were taken by running the team's app locally with a fake in-memory Supabase client and sample data, since the class project's database isn't available anymore.

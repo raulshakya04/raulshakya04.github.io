@@ -218,6 +218,7 @@
   .case-meta dd { font-size: .92rem; }
   .case-gallery { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; scrollbar-width: thin; }
   .case-gallery figure { flex: 0 0 auto; width: 220px; scroll-snap-align: start; }
+  .case-gallery.wide figure { width: 460px; }
   .case-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
   .shot { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
   .shot:hover img { border-color: var(--signal); }
@@ -242,7 +243,7 @@
   .case-sec li { position: relative; padding-left: 20px; margin-bottom: 10px; }
   .case-sec li::before { content: "→"; position: absolute; left: 0; color: var(--signal); font-family: var(--mono); font-size: .85rem; }
   .case > #caseBody > .chips { margin-top: 34px; }
-  @media (max-width: 700px) { .case { padding: 56px 20px 28px; } .case-gallery figure { width: 170px; } .case-bg { padding: 0; } .case { border-radius: 0; min-height: 100%; } }
+  @media (max-width: 700px) { .case { padding: 56px 20px 28px; } .case-gallery figure { width: 170px; } .case-gallery.wide figure { width: 300px; } .case-bg { padding: 0; } .case { border-radius: 0; min-height: 100%; } }
   .palette-bg { position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,.6); backdrop-filter: blur(4px); display: none; align-items: flex-start; justify-content: center; padding-top: 16vh; }
   .palette-bg.open { display: flex; }
   .palette { width: min(560px, 92vw); background: var(--bg-2); border: 1px solid var(--line-2); border-radius: 14px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
@@ -428,16 +429,76 @@ const SITE = {
     },
     {
       title: "Drone Acoustic Classifier",
-      kind: "Deep learning · Summer REU",
+      slug: "drone-acoustic",
+      kind: "Deep learning + robotics · REU research, Summer & Fall 2026",
       year: "2026",
       viz: "spectrogram",
-      description: "Cameras fail in fog, darkness and behind buildings, so this pipeline identifies drones by sound instead: audio is turned into images, then classified with a vision model.",
+      description: "Cameras fail in fog, darkness and behind buildings, so we taught a model to recognize drones by sound. Audio becomes a spectrogram image, a vision model classifies it, and the system now adapts to new sounds from a handful of examples and runs on a ROS 2 robot.",
       highlights: [
-        "34,000 clips cut into 2.0 s segments, mapped through 128 Mel filter banks with power-to-dB scaling",
-        "YOLOv8-Medium classifier: 94.8% Top-1 / 99.8% Top-5 validation accuracy across 7 classes"
+        "YOLOv8m spectrogram classifier: 94.8% Top-1 / 99.8% Top-5 across 7 drone and background classes",
+        "Few-shot adaptation took accuracy on unseen sound types from 17% to 91% with 20 clips per class, then deployed on a TurtleBot3 in Gazebo"
       ],
-      tech: ["Python", "PyTorch", "YOLOv8", "Librosa", "CUDA"],
-      github: "", live: ""
+      tech: ["Python", "PyTorch", "YOLOv8", "Librosa", "ROS 2", "Gazebo", "TorchScript", "Grad-CAM"],
+      github: "", live: "",
+      detail: {
+        meta: [["Lab", "TWiST Lab · UT Arlington"], ["Program", "CSE REU, Summer + Fall 2026"], ["Mentor", "Dr. Debashri Roy"], ["Stack", "PyTorch · ROS 2 Jazzy · Gazebo"]],
+        wideGallery: true,
+        gallery: [
+          ["images/projects/drone-acoustic/robot-world.jpg", "The Gazebo sound world: a TurtleBot3 patrols while a drone, a generator and a person make noise around it."],
+          ["images/projects/drone-acoustic/robot-log.jpg", "What the robot heard and how it reacted, clip by clip."],
+          ["images/projects/drone-acoustic/robot-terminal.jpg", "Live ROS 2 output: each prediction with its confidence, distance to the source and signal-to-noise ratio."],
+          ["images/projects/drone-acoustic/pipeline.jpg", "The adaptation pipeline, from raw audio to a new 4-class head."],
+          ["images/projects/drone-acoustic/spectrograms.jpg", "What the model actually sees: Mel spectrograms of footsteps, an engine, an airplane and wind."],
+          ["images/projects/drone-acoustic/zero-shot.jpg", "Stress test: what the original model says about sounds it never trained on. It guesses, and it's confident."],
+          ["images/projects/drone-acoustic/fewshot.jpg", "Few-shot adaptation: accuracy vs. labeled clips per class, four methods compared. Zero-shot starts at 0.17."],
+          ["images/projects/drone-acoustic/adaptation.jpg", "Training curve at 20 clips per class. Most of the gain lands in the first few epochs."],
+          ["images/projects/drone-acoustic/recall.jpg", "Recall on footsteps and engine sounds, the two target types we cared most about."],
+          ["images/projects/drone-acoustic/openset.jpg", "Can it tell a new sound from a known one? AUROC for two unknown-detection scores."],
+          ["images/projects/drone-acoustic/forgetting.jpg", "Learning new sounds without forgetting the old ones: old-class accuracy stays near 98%."],
+          ["images/projects/drone-acoustic/gradcam.jpg", "Grad-CAM: which parts of each spectrogram the adapted model looks at."],
+          ["images/projects/drone-acoustic/gradcam-bands.jpg", "The same Grad-CAM averaged by frequency. Each sound type leans on a different band."],
+          ["images/projects/drone-acoustic/noise.jpg", "Noise test: recognition as the sound gets quieter or farther away, and what misses turn into."]
+        ],
+        galleryNote: "Figures are from our REU results and the Gazebo simulation. Click one to see it bigger.",
+        sections: [
+          ["The problem", [
+            "Spotting small drones usually depends on cameras, and cameras fail in fog, at night, or when a drone is behind trees or buildings. Sound doesn't have that problem: every drone's motors make a signature you can hear even when you can't see it.",
+            "Our goal was an acoustic layer that keeps working when vision drops out. First we made it accurate, then we stress-tested it on sounds it had never heard, taught it new ones from a few examples, and put it on a robot."
+          ]],
+          ["What we built", [
+            "Summer: an audio-to-image pipeline. Raw recordings from the Drone Audio Dataset are padded and cut into 2-second windows, turned into 128-band Mel spectrograms on a dB scale, and saved as images. A YOLOv8-Medium classifier then sorts them into 7 classes: drones with 2, 4, 6 and 8 motors, airplanes, power tools and speech.",
+            "Stress test: we ran the trained model on all 2,000 clips of the public ESC-50 dataset to see how it handles the real world. It does fine on familiar sounds from new recordings, like hand saws at 90%, but it confidently mislabels sounds it has no class for. Every footstep clip came back as a power tool, at 97% confidence.",
+            "Few-shot adaptation: we taught the model four new sound types (footsteps, engines, airplanes and wind) from just 1 to 20 labeled clips each. We compared retraining only a new output layer against also unfreezing the last block of the network, on our acoustic backbone and on a stock ImageNet one, with 10 random draws per setting.",
+            "Explainability: Grad-CAM heat maps show which time and frequency regions drive each prediction. Airplanes lean on low frequencies under about 200 Hz, footsteps on sharp broadband hits up toward 9 kHz.",
+            "Unknown-sound detection: we scored how well the model can tell a brand-new sound from a known one, comparing softmax confidence, an energy score and distance to class averages.",
+            "Continual learning: we checked that teaching new sounds doesn't erase old ones. With a separate new head, accuracy on the original 7 classes stays at 98.4%, and retraining the last block only costs about half a point.",
+            "Noise robustness: we mixed clips with background noise at decreasing signal-to-noise ratios to see how far away a sound can be before the model loses it. When it misses, it mostly says \"unknown\" instead of guessing wrong.",
+            "Robot deployment: the adapted 11-class model is exported to TorchScript and runs inside two ROS 2 nodes on a simulated TurtleBot3. One node turns audio into spectrograms and classifies it; the other patrols with lidar obstacle avoidance and reacts. It stops for footsteps, slows down for engines, and returns to base when it hears a drone. A sound-world node places sources around the Gazebo arena, so the robot hears them louder or quieter as it moves."
+          ], true],
+          ["Under the hood", [
+            "Preprocessing is done with Librosa: 22,050 Hz audio, 2048-point FFT, hop length 512, 128 Mel bands and an 80 dB dynamic range, rendered with the magma colormap at 384 by 384 pixels. Treating audio as an image lets us reuse a proven vision architecture instead of building an audio model from scratch.",
+            "The classifier is Ultralytics YOLOv8m-cls, trained for 15 epochs on an NVIDIA GPU. The short schedule was deliberate: our earlier 250-epoch vision runs had overfit.",
+            "The few-shot experiments are fully reproducible. Fixed seeds, the same support draws for every method, and a test set split by ESC-50 fold, so clips cut from the same recording never land on both sides. Results are reported as mean and standard deviation over 10 draws, with paired win counts between methods.",
+            "On the robot, the classifier flags a sound as unknown when its energy is too low to trust, which keeps the robot from reacting to things it can't really hear. On a playlist of 23 held-out clips it chose the right reaction 20 times and flagged 5 of 6 unknown sounds, with 58–228 ms of inference per clip on a CPU. In the sound world it identified 22 of 22 sources correctly."
+          ]],
+          ["Key results", [
+            "94.8% Top-1 and 99.8% Top-5 validation accuracy on the 7-class drone task.",
+            "From 17% to 91% four-way accuracy on brand-new sound types with only 20 labeled clips per class.",
+            "Footsteps recognized with 97.5–100% recall from just 5 clips per class.",
+            "Unknown sounds separated from known ones with an AUROC of up to 0.90.",
+            "On the robot: 22 of 22 sound sources identified in simulation, and the right reaction for 20 of 23 held-out clips.",
+            "Fitting a new classifier head takes about 0.01 seconds. A full partial fine-tune at 20 shots takes about 34 seconds on a 4-core CPU.",
+            "A surprise: the stock ImageNet backbone adapted better than our drone-trained one, by 6–11 points from 5 shots up. Training on only 7 narrow classes seems to make the features less general. That's a real lesson about transfer learning, and it shapes what we try next."
+          ], true],
+          ["Where it goes next", [
+            "Give the model a proper way to say \"I don't know\", since confidence alone doesn't catch unfamiliar sounds.",
+            "Pretrain on broader audio before specializing on drones, so the backbone transfers better.",
+            "Fuse the acoustic model with an optical YOLO detector, so each sensor covers the other's blind spots.",
+            "Move from simulation to a real robot with a microphone."
+          ], true]
+        ],
+        links: []
+      }
     },
     {
       title: "Resilient Aerial Detection",
@@ -1049,7 +1110,7 @@ const SITE = {
         <div class="case-actions">${d.links.map(([l, u], i) => `<a class="btn${i === 0 ? " solid" : ""}" href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`).join("")}</div>
         <dl class="case-meta">${d.meta.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
       </header>
-      <div class="case-gallery">${d.gallery.map(([src, cap, who], i) => `
+      <div class="case-gallery${d.wideGallery ? " wide" : ""}">${d.gallery.map(([src, cap, who], i) => `
         <figure><button class="shot" data-i="${i}" aria-label="Enlarge: ${esc(cap)}"><img src="${esc(src)}" alt="${esc(cap)}" loading="lazy">${who ? `<span class="who ${who}">${who === "mine" ? "My work" : "Team"}</span>` : ""}</button><figcaption>${esc(cap)}</figcaption></figure>`).join("")}
       </div>
       ${d.galleryNote ? `<p class="case-note">${esc(d.galleryNote)}</p>` : ""}
