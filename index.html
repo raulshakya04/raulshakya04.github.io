@@ -477,14 +477,25 @@ const SITE = {
       detail: {
         meta: [["Course", "CSE 3310 · Software Engineering"], ["Team", "4 students"], ["When", "Fall 2025"], ["Platform", "Native Android"]],
         gallery: [
-          ["images/projects/mavrides/home.jpg", "Home screen after logging in."],
-          ["images/projects/mavrides/find-ride.jpg", "Find a Ride: pick-up, destination and payment."],
-          ["images/projects/mavrides/card-valid.jpg", "A valid card unlocks the Request a Ride button."],
+          ["images/projects/mavrides/login.jpg", "Log in with your UTA email."],
+          ["images/projects/mavrides/register.jpg", "Sign up as a passenger or a driver. Only @mavs.uta.edu emails get in."],
+          ["images/projects/mavrides/home.jpg", "Passenger home screen."],
+          ["images/projects/mavrides/find-ride.jpg", "Pick a pick-up and destination, then check your card."],
           ["images/projects/mavrides/card-invalid.jpg", "Change one digit and the Luhn check catches it."],
+          ["images/projects/mavrides/fare.jpg", "Fare estimate: price, distance and trip time."],
+          ["images/projects/mavrides/waiting.jpg", "The request is live. Now it waits for a driver."],
+          ["images/projects/mavrides/home-driver.jpg", "Drivers get Offer a Ride instead of Find a Ride."],
+          ["images/projects/mavrides/offer-ride.jpg", "Pending requests show up live for drivers."],
+          ["images/projects/mavrides/chat.jpg", "Once a driver accepts, the rider lands in a chat for that ride."],
+          ["images/projects/mavrides/driver-chat.jpg", "Same chat from the driver's side."],
+          ["images/projects/mavrides/history.jpg", "Ride history, with a review button for each ride."],
+          ["images/projects/mavrides/rate.jpg", "Rate the other person after a ride."],
+          ["images/projects/mavrides/ratings.jpg", "My Ratings: your average and what people said."],
+          ["images/projects/mavrides/community.jpg", "The community board."],
           ["images/projects/mavrides/settings.jpg", "Edit your profile or log out. (Birthday blurred.)"],
           ["images/projects/mavrides/about.jpg", "The About page we wrote for the app."]
         ],
-        galleryNote: "Screenshots are from the app running on an Android emulator. Click one to see it bigger.",
+        galleryNote: "Screenshots are from the app running on an Android emulator against a local test database with made-up users. Click one to see it bigger.",
         sections: [
           ["Why we built it", [
             "Getting to and from campus is a pain at UTA if you don't have a car. Parking is expensive, buses don't always line up with your schedule, and Uber adds up fast on a student budget.",
@@ -509,6 +520,7 @@ const SITE = {
             "The fare uses straight-line distance between the two points. It should use real driving distance from a directions API.",
             "Drivers see every pending request. Sorting them by how close the pick-up is to the driver would make matching much better.",
             "The Google API key is hard-coded in the source. It should live in a local config file that isn't committed.",
+            "Ride history shows $0.00 for every ride because the fare never gets passed to that screen. Easy fix, just never got to it.",
             "Google now requires billing for Places autocomplete, so address search needs a billing-enabled Cloud project to work again."
           ], true]
         ],
