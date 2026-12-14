@@ -33,6 +33,8 @@ This is a simplified 2D version of the ray tracing behind my DT-Radar and RF-Vis
 - Cards with a case study get an orange "View case study & screenshots" button and a "See the app" tag on their animation, and the whole card is clickable.
 - To add a case study for another project, give it a `slug` and a `detail` object (`meta`, `gallery`, `sections`, `links`) and put its images in `images/projects/<slug>/`.
 
+The MavRides screenshots were taken from the real Android app running on the Android Studio emulator, driven over `adb` (tap by on-screen text from `uiautomator dump`, capture with `screencap`).
+
 The Style Files screenshots were taken by running the team's app locally with a fake in-memory Supabase client and sample data, since the class project's database isn't available anymore.
 
 **Other details**

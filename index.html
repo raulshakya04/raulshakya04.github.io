@@ -231,7 +231,7 @@
   .lb-btn { width: 44px; height: 44px; flex: 0 0 auto; border-radius: 999px; border: 1px solid var(--line-2); background: var(--bg-2); color: var(--text); font-size: 1.05rem; cursor: pointer; }
   .lb-btn:hover { border-color: var(--signal); color: var(--signal); }
   .lb-close { position: absolute; top: 18px; right: 18px; }
-  .case-gallery img { width: 100%; display: block; aspect-ratio: 466 / 940; object-fit: cover; object-position: top; border-radius: 12px; border: 1px solid var(--line-2); background: var(--bg); }
+  .case-gallery img { width: 100%; display: block; height: auto; border-radius: 12px; border: 1px solid var(--line-2); background: var(--bg); }
   .case-gallery figcaption { font-size: .8rem; color: var(--muted); margin-top: 8px; line-height: 1.4; }
   .case-note { font-family: var(--mono); font-size: .7rem; color: var(--dim); margin: 6px 0 8px; }
   .case-sec { margin-top: 34px; max-width: 70ch; }
@@ -462,17 +462,58 @@ const SITE = {
       github: "", live: "https://arxiv.org/abs/2411.12284"
     },
     {
-      title: "Campus Rideshare",
-      kind: "Native Android · Team of 4",
+      title: "MavRides",
+      slug: "mavrides",
+      kind: "Campus rideshare · Native Android · Team of 4",
       year: "2025",
       viz: "route",
-      description: "A secure, low-cost ride-sharing app built for UTA students as a semester-long software engineering project.",
+      description: "A ride-sharing app just for UTA students, built for Software Engineering. Riders request a ride, student drivers accept it, and the two get matched into a chat.",
       highlights: [
-        "Real-time driver tracking with the Google Maps API",
-        "Dynamic fare engine, in-app payments and secure auth"
+        "Fare estimate with rush-hour surge pricing, and card checks with the Luhn algorithm",
+        "Live ride requests, per-ride chat, ratings and a community board on Firebase"
       ],
-      tech: ["Kotlin", "Firebase", "Google Maps API"],
-      github: "", live: ""
+      tech: ["Kotlin", "Android", "Firebase", "Google Places"],
+      github: "", live: "",
+      detail: {
+        meta: [["Course", "CSE 3310 · Software Engineering"], ["Team", "4 students"], ["When", "Fall 2025"], ["Platform", "Native Android"]],
+        gallery: [
+          ["images/projects/mavrides/home.jpg", "Home screen after logging in."],
+          ["images/projects/mavrides/find-ride.jpg", "Find a Ride: pick-up, destination and payment."],
+          ["images/projects/mavrides/card-valid.jpg", "A valid card unlocks the Request a Ride button."],
+          ["images/projects/mavrides/card-invalid.jpg", "Change one digit and the Luhn check catches it."],
+          ["images/projects/mavrides/settings.jpg", "Edit your profile or log out. (Birthday blurred.)"],
+          ["images/projects/mavrides/about.jpg", "The About page we wrote for the app."]
+        ],
+        galleryNote: "Screenshots are from the app running on an Android emulator. Click one to see it bigger.",
+        sections: [
+          ["Why we built it", [
+            "Getting to and from campus is a pain at UTA if you don't have a car. Parking is expensive, buses don't always line up with your schedule, and Uber adds up fast on a student budget.",
+            "Lots of students already drive the same routes every day, so we built an app that connects them with students who need a ride. You sign up with your UTA email and student ID, so everyone on it is a Mav."
+          ]],
+          ["Features", [
+            "Sign up as a passenger or a driver, with a UTA email and student ID. Login uses Firebase Authentication.",
+            "Find a Ride: search pick-up and destination with Google Places autocomplete, with results focused on the area around campus.",
+            "Fare estimate: $2.50 base plus $1.50 a mile, with surge pricing during rush hour (1.5x from 7 to 9 AM and 1.7x from 4 to 7 PM). Trip time is estimated at 2.5 minutes a mile.",
+            "Card check before you can request: length, the Luhn checksum, expiry format and CVV. The Request a Ride button stays locked until the card passes.",
+            "Requesting a ride publishes it as pending. Drivers see pending requests live on the Offer a Ride screen, and when one accepts, both people get sent into a chat for that ride.",
+            "Ride history for rides you took or drove, a rating for the other person after each ride, and a My Ratings page with your reviews.",
+            "A community board where students post about rides, carpools and events."
+          ], true],
+          ["How the data works", [
+            "Everything lives in Firebase Realtime Database under five nodes: Users, RideRequests, Chats, Reviews and Posts. A ride request holds the rider, the pick-up and drop-off coordinates, the fare and a status. The rider's screen listens to that request, so the moment a driver flips it from pending to accepted, the app opens the chat. Chats are stored per ride, and reviews are stored under the person being reviewed."
+          ]],
+          ["How we worked", [
+            "There were four of us on one repo, with about 55 commits over the semester. We split the app by screen and merged features in through branches."
+          ]],
+          ["What I'd fix now", [
+            "The fare uses straight-line distance between the two points. It should use real driving distance from a directions API.",
+            "Drivers see every pending request. Sorting them by how close the pick-up is to the driver would make matching much better.",
+            "The Google API key is hard-coded in the source. It should live in a local config file that isn't committed.",
+            "Google now requires billing for Places autocomplete, so address search needs a billing-enabled Cloud project to work again."
+          ], true]
+        ],
+        links: []
+      }
     }
   ],
 
@@ -759,7 +800,7 @@ const SITE = {
     },
     route: () => {
       const d ="M30,160 C80,160 70,90 130,95 S190,40 230,60 S270,120 275,40";
-      return `<span class="tag">driver tracking</span><svg viewBox="0 0 300 190" preserveAspectRatio="xMidYMid meet">
+      return `<span class="tag">pick-up → drop-off</span><svg viewBox="0 0 300 190" preserveAspectRatio="xMidYMid meet">
         <path d="${d}" fill="none" stroke="#2e2e33" stroke-width="6" stroke-linecap="round"/>
         <path d="${d}" fill="none" stroke="#8fc8ff" stroke-width="1.5" stroke-dasharray="4 6"/>
         <circle r="6" fill="#ff6a3d"><animateMotion dur="5s" repeatCount="indefinite" path="${d}"/></circle>
