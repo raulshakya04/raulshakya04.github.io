@@ -367,7 +367,7 @@ const SITE = {
       viz: "graph",
       description: "A wardrobe app we built for Software Engineering. You photograph your clothes, mix them into outfits, and post fits to a social feed where you tag the actual pieces from your closet.",
       highlights: [
-        "Built the feed, likes, follows and comments on Supabase",
+        "Wardrobe, outfit mixer and a social feed with likes, follows and comments, all on Supabase",
         "Posts link to items in your wardrobe, so people can see exactly what you're wearing"
       ],
       tech: ["React Native", "Expo", "Supabase", "PostgreSQL"],
@@ -391,20 +391,21 @@ const SITE = {
             "Our team wanted an app that helps you get more out of clothes you already own instead of buying new ones. You take pictures of your clothes, then mix and match them into outfits.",
             "We also wanted friends to be able to share fits and give each other advice. The annoying thing about outfit pics is you can never tell what someone's actually wearing, so on our app you tag the real items from your closet when you post."
           ]],
-          ["What I built", [
-            "The feed. Posts show newest first, and one Supabase query pulls each post with the poster's profile, likes and comments, so I didn't need a bunch of separate requests per post.",
-            "Likes and follows. They update on screen right away, then save to the database. If the save fails, the feed reloads so it doesn't show something wrong.",
-            "The comments screen.",
-            "Posting outfits, together with a teammate: upload the photo, write a caption, and pick items from your wardrobe to tag.",
-            "Showing the tagged items on each post."
+          ["Features", [
+            "Wardrobe: take a photo of a piece of clothing, tag its category, and it's saved to your closet. You can search, favorite or hide items.",
+            "Mix & Match: swipe through tops, bottoms and outerwear to build an outfit, lock the pieces you like, and shuffle the rest.",
+            "Feed: posts show newest first. One Supabase query pulls each post with the poster's profile, likes and comments, so there's no pile of separate requests per post.",
+            "Likes and follows update on screen right away, then save to the database. If the save fails, the feed reloads so it never shows something wrong.",
+            "Posting: upload a photo, write a caption, and tag the items from your wardrobe that you're wearing. Tagged items show up on the post.",
+            "Comments, public profiles, and login with Supabase Auth."
           ], true],
           ["How the data works", [
-            "The social side uses four tables: social_posts, post_likes, post_comments and follows. They all point back to the user's profile, and posts point to the team's clothing_items table through a list of item IDs. A like is just a row, and unliking deletes it. Follows work the same way."
+            "Everything is in Supabase (Postgres). clothing_items holds the wardrobe. The social side adds social_posts, post_likes, post_comments and follows, and they all point back to the user's profile. Posts point to clothing_items through a list of item IDs. A like is just a row, and unliking deletes it. Follows work the same way. Photos go to Supabase Storage."
           ]],
-          ["How we worked as a team", [
-            "There were five of us in one repo, with around 60 commits over about six weeks. Each feature got its own branch and was merged with a pull request.",
-            "I did the social tab in three passes. The first used fake posts so the team could check the layout early. The second hooked it up to the real database. The third added comments, tagged items, follows and deleting posts.",
-            "At the end, a teammate set up GitHub Actions to build the web version and put it on GitHub Pages every time we pushed."
+          ["How we worked", [
+            "Five of us shared one repo, with around 60 commits over about six weeks. Each feature got its own branch and was merged with a pull request.",
+            "We built it in iterations. The social tab started with fake posts so we could check the layout early, then got hooked up to the real database, then got comments, tagged items, follows and deleting posts.",
+            "At the end we set up GitHub Actions to build the web version and put it on GitHub Pages every time we pushed."
           ]],
           ["What I'd fix now", [
             "The feed checks whether you follow each poster with a separate request per person. That should be one request for all of them.",
