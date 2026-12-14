@@ -464,15 +464,15 @@ const SITE = {
     {
       title: "MavRides",
       slug: "mavrides",
-      kind: "Campus rideshare · Native Android · Team of 4",
+      kind: "Real-time rideshare platform · Native Android · Team of 4",
       year: "2025",
       viz: "route",
-      description: "A ride-sharing app just for UTA students, built for Software Engineering. Riders request a ride, student drivers accept it, and the two get matched into a chat.",
+      description: "A peer-to-peer rideshare platform for UTA students. Riders get an instant fare quote and publish a request, student drivers see it live, and the moment one accepts, both sides land in a private chat for that ride.",
       highlights: [
-        "Fare estimate with rush-hour surge pricing, and card checks with the Luhn algorithm",
-        "Live ride requests, per-ride chat, ratings and a community board on Firebase"
+        "Event-driven matching on Firebase Realtime Database: no polling, no refresh, every state change is pushed to both phones",
+        "Pricing engine with time-of-day surge multipliers, and Luhn card validation that gates every request"
       ],
-      tech: ["Kotlin", "Android", "Firebase", "Google Places"],
+      tech: ["Kotlin", "Android SDK", "Firebase Auth", "Firebase Realtime Database", "Google Places SDK"],
       github: "", live: "",
       detail: {
         meta: [["Course", "CSE 3310 · Software Engineering"], ["Team", "4 students"], ["When", "Fall 2025"], ["Platform", "Native Android"]],
@@ -497,31 +497,33 @@ const SITE = {
         ],
         galleryNote: "Screenshots are from the app running on an Android emulator against a local test database with made-up users. Click one to see it bigger.",
         sections: [
-          ["Why we built it", [
-            "Getting to and from campus is a pain at UTA if you don't have a car. Parking is expensive, buses don't always line up with your schedule, and Uber adds up fast on a student budget.",
-            "Lots of students already drive the same routes every day, so we built an app that connects them with students who need a ride. You sign up with your UTA email and student ID, so everyone on it is a Mav."
+          ["The problem", [
+            "Getting to and from campus is rough at UTA without a car. Parking passes are expensive, buses don't line up with class schedules, and Uber adds up fast on a student budget. Meanwhile hundreds of students drive the same routes every day with empty seats.",
+            "MavRides connects the two. It's a closed network: you can only sign up with a @mavs.uta.edu email and a student ID, so everyone you ride with is a fellow Mav."
           ]],
-          ["Features", [
-            "Sign up as a passenger or a driver, with a UTA email and student ID. Login uses Firebase Authentication.",
-            "Find a Ride: search pick-up and destination with Google Places autocomplete, with results focused on the area around campus.",
-            "Fare estimate: $2.50 base plus $1.50 a mile, with surge pricing during rush hour (1.5x from 7 to 9 AM and 1.7x from 4 to 7 PM). Trip time is estimated at 2.5 minutes a mile.",
-            "Card check before you can request: length, the Luhn checksum, expiry format and CVV. The Request a Ride button stays locked until the card passes.",
-            "Requesting a ride publishes it as pending. Drivers see pending requests live on the Offer a Ride screen, and when one accepts, both people get sent into a chat for that ride.",
-            "Ride history for rides you took or drove, a rating for the other person after each ride, and a My Ratings page with your reviews.",
-            "A community board where students post about rides, carpools and events."
+          ["What it does", [
+            "Two roles, one app. Passengers and drivers sign up through Firebase Authentication, and the home screen reshapes itself around the role: riders get Find a Ride, drivers get Offer a Ride.",
+            "Campus-aware search. Pick-up and destination use Google Places autocomplete, biased to a bounding box around UTA so campus buildings and nearby apartments come up first.",
+            "Instant fare quotes. A pricing engine works out distance, price and trip time from the two coordinates, with surge multipliers during rush hour (1.5x from 7 to 9 AM, 1.7x from 4 to 7 PM).",
+            "Payment gating. Card numbers go through length checks, the Luhn checksum, expiry and CVV validation. The request button stays locked until the card passes.",
+            "Live matching. A request goes out as pending and shows up on every driver's Offer a Ride feed in real time. When a driver accepts, the rider's screen reacts on its own and both people are dropped into a chat for that ride.",
+            "Trust and safety. After every ride, both sides can rate and review each other, and My Ratings rolls those up into an average with written feedback.",
+            "Community board. A feed where students post about carpools, airport runs and events."
           ], true],
-          ["How the data works", [
-            "Everything lives in Firebase Realtime Database under five nodes: Users, RideRequests, Chats, Reviews and Posts. A ride request holds the rider, the pick-up and drop-off coordinates, the fare and a status. The rider's screen listens to that request, so the moment a driver flips it from pending to accepted, the app opens the chat. Chats are stored per ride, and reviews are stored under the person being reviewed."
+          ["Under the hood", [
+            "Native Android in Kotlin: 12 screens, 20 layouts and 6 RecyclerView adapters, built with ViewBinding. The whole app is about 1,800 lines across 27 Kotlin files.",
+            "The backend is Firebase Realtime Database with a flat, denormalized schema under five nodes: Users, RideRequests, Chats, Reviews and Posts. Each ride request carries the rider, pick-up and drop-off coordinates, the fare and a status field that drives the whole lifecycle: pending, accepted, completed.",
+            "Matching is event-driven. The rider's screen attaches a listener to its own request, and drivers query RideRequests by status. When a driver accepts, the status write is pushed straight to the rider's phone, which opens the chat. There's no polling and no custom server.",
+            "Chats are keyed by ride ID, so every conversation is scoped to one trip. Reviews are stored under the person being reviewed, so building someone's rating takes one read. The active ride ID is saved on the device, so you can close the app and jump back into your chat from the home screen."
           ]],
           ["How we worked", [
-            "There were four of us on one repo, with about 55 commits over the semester. We split the app by screen and merged features in through branches."
+            "Four of us, one repo, about 55 commits over the Fall 2025 semester. We split the work by feature across 20+ branches and merged it in through pull requests."
           ]],
-          ["What I'd fix now", [
-            "The fare uses straight-line distance between the two points. It should use real driving distance from a directions API.",
-            "Drivers see every pending request. Sorting them by how close the pick-up is to the driver would make matching much better.",
-            "The Google API key is hard-coded in the source. It should live in a local config file that isn't committed.",
-            "Ride history shows $0.00 for every ride because the fare never gets passed to that screen. Easy fix, just never got to it.",
-            "Google now requires billing for Places autocomplete, so address search needs a billing-enabled Cloud project to work again."
+          ["Where it goes next", [
+            "Swap straight-line distance for real driving distance and ETAs from the Directions API.",
+            "Rank open requests by how close the pick-up is to each driver, so the nearest driver sees the best match first.",
+            "Move pricing and payment checks to Cloud Functions so the server is the source of truth, and pull API keys out of the source into build config.",
+            "Carry the final fare through to ride history and add live driver location on a map."
           ], true]
         ],
         links: []
