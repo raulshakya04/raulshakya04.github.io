@@ -157,6 +157,9 @@
 
   /* ---------- Research ---------- */
   .pubs { border-top: 1px solid var(--line-2); }
+  .pubs-more { margin-top: 18px; font-family: var(--mono); font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; }
+  .pubs-more a { color: var(--signal); }
+  .pubs-more a:hover { text-decoration: underline; }
   .pub { display: grid; grid-template-columns: 220px 1fr 140px; gap: 32px; padding: 30px 0; border-bottom: 1px solid var(--line); align-items: baseline; transition: padding .3s; }
   a.pub:hover { padding-left: 12px; }
   a.pub:hover h3 { color: var(--signal); }
@@ -300,6 +303,7 @@ const SITE = {
   email: "raulshakya04@gmail.com",
   github: "https://github.com/raulshakya04",
   linkedin: "https://www.linkedin.com/in/raulshakya/",
+  ieee: "https://ieeexplore.ieee.org/author/385332571275908",
   resume: "resume.pdf",
 
   lead: "CS at UT Arlington. I build full-stack products and machine-learning systems, and do research on wireless sensing, computer vision and robotics at the TWiST Lab.",
@@ -714,6 +718,7 @@ const SITE = {
   <div class="wrap">
     <div class="sec-head reveal"><div class="label">Research</div><h2>Published <em>work.</em></h2></div>
     <div class="pubs" id="pubs"></div>
+    <p class="pubs-more reveal"><a id="ieeeLink" target="_blank" rel="noopener">All my papers on IEEE Xplore ↗</a></p>
     <div class="awards" id="awards"></div>
   </div>
 </section>
@@ -747,6 +752,7 @@ const SITE = {
     <div class="contact-row">
       <button class="btn solid email-btn" id="emailBtn"></button>
       <a class="btn" id="liBtn" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn" id="ieeeBtn" target="_blank" rel="noopener">IEEE Xplore ↗</a>
       <a class="btn" id="ghBtn2" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
   </div>
@@ -788,6 +794,7 @@ const SITE = {
   $("resumeBtn").href = S.resume;
   $("ghBtn").href = $("ghBtn2").href = S.github;
   $("liBtn").href = S.linkedin;
+  $("ieeeBtn").href = $("ieeeLink").href = S.ieee;
   $("statusLabel").textContent = S.status;
   if (matchMedia("(hover: none)").matches) $("hint").textContent = "Tap the field: you're the transmitter";
   $("footL").textContent = `© ${new Date().getFullYear()} ${S.name} · ${S.location}`;
@@ -1075,6 +1082,7 @@ const SITE = {
     ["Copy email address", "action", () => navigator.clipboard && navigator.clipboard.writeText(S.email)],
     ["Open GitHub", "link", () => window.open(S.github, "_blank", "noopener")],
     ["Open LinkedIn", "link", () => window.open(S.linkedin, "_blank", "noopener")],
+    ["Open IEEE Xplore author page", "link", () => window.open(S.ieee, "_blank", "noopener")],
     ["Open resume", "link", () => window.open(S.resume, "_blank", "noopener")],
     ["Read DT-Radar on arXiv", "link", () => window.open("https://arxiv.org/abs/2411.12284", "_blank", "noopener")]
   ];
