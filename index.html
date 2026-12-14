@@ -198,7 +198,13 @@
 
   /* ---------- Command palette ---------- */
   .proj h3 a:hover { color: var(--signal); }
-  .proj-links .case-link { color: var(--signal); border-color: var(--signal); }
+  .case-btn { margin-top: 20px; font-size: .85rem; padding: 10px 18px; background: var(--signal) !important; border-color: var(--signal) !important; color: var(--bg) !important; }
+  .case-btn:hover { background: var(--text) !important; border-color: var(--text) !important; }
+  .proj.has-case { cursor: pointer; }
+  .proj.has-case:hover .viz { border-color: var(--signal); }
+  .viz-cta { position: absolute; right: 10px; bottom: 10px; z-index: 2; font-family: var(--mono); font-size: .68rem; text-transform: uppercase; letter-spacing: .05em; padding: 5px 10px; border-radius: 999px; background: var(--signal); color: var(--bg); }
+  .proj.has-case:hover .viz-cta { transform: translateY(-2px); }
+  .viz-cta { transition: transform .2s; }
   .case-bg { position: fixed; inset: 0; z-index: 90; background: rgba(0,0,0,.72); backdrop-filter: blur(6px); display: none; overflow-y: auto; padding: 6vh 20px; }
   .case-bg.open { display: block; animation: caseIn .25s ease; }
   @keyframes caseIn { from { opacity: 0; } to { opacity: 1; } }
@@ -762,7 +768,7 @@ const SITE = {
   };
 
   $("work-list").innerHTML = S.projects.map((p, i) => `
-    <article class="proj reveal">
+    <article class="proj reveal${p.detail ? " has-case" : ""}"${p.detail ? ` data-case="${esc(p.slug)}"` : ""}>
       <div class="proj-meta">
         <span class="idx">${String(i + 1).padStart(2, "0")}</span>
         <span class="label">${esc(p.kind)}</span>
@@ -773,13 +779,13 @@ const SITE = {
         <p class="desc">${esc(p.description)}</p>
         <ul>${p.highlights.map(h => `<li>${esc(h)}</li>`).join("")}</ul>
         <div class="chips">${p.tech.map(t => `<span class="chip">${esc(t)}</span>`).join("")}</div>
-        ${(p.github || p.live || p.detail) ? `<div class="proj-links">
-          ${p.detail ? `<a class="case-link" href="#p/${esc(p.slug)}">Case study →</a>` : ""}
+        ${p.detail ? `<a class="btn solid case-btn" href="#p/${esc(p.slug)}">View case study &amp; screenshots →</a>` : ""}
+        ${(p.github || p.live) ? `<div class="proj-links">
           ${p.github ? `<a href="${esc(p.github)}" target="_blank" rel="noopener">Source ↗</a>` : ""}
           ${p.live ? `<a href="${esc(p.live)}" target="_blank" rel="noopener">${p.live.includes("arxiv") ? "Paper" : "Live"} ↗</a>` : ""}
         </div>` : ""}
       </div>
-      <div class="viz">${VIZ[p.viz] ? VIZ[p.viz]() : ""}</div>
+      <div class="viz">${VIZ[p.viz] ? VIZ[p.viz]() : ""}${p.detail ? `<span class="viz-cta">See the app →</span>` : ""}</div>
     </article>`).join("");
 
   $("pubs").innerHTML = S.publications.map(p => {
@@ -1015,6 +1021,10 @@ const SITE = {
     history.replaceState(null, "", location.pathname + location.search);
     hideCase();
   };
+  $("work-list").addEventListener("click", e => {
+    const card = e.target.closest(".proj.has-case");
+    if (card && !e.target.closest("a, button")) location.hash = "#p/" + card.dataset.case;
+  });
   window.addEventListener("hashchange", openCase);
   $("caseClose").addEventListener("click", closeCase);
   caseBg.addEventListener("click", e => { if (e.target === caseBg) closeCase(); });
