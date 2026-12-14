@@ -368,15 +368,15 @@ const SITE = {
     {
       title: "Style Files",
       slug: "style-files",
-      kind: "Full-stack social app · Team of 5",
+      kind: "Full-stack cross-platform social app · Team of 5",
       year: "2026",
       viz: "graph",
-      description: "A wardrobe app we built for Software Engineering. You photograph your clothes, mix them into outfits, and post fits to a social feed where you tag the actual pieces from your closet.",
+      description: "A digital closet and fashion social network in one app. Photograph your clothes, build outfits with a lock-and-shuffle mixer, and post fits where every piece links back to the real item in your wardrobe. One codebase runs on iOS, Android and the web.",
       highlights: [
-        "Wardrobe, outfit mixer and a social feed with likes, follows and comments, all on Supabase",
-        "Posts link to items in your wardrobe, so people can see exactly what you're wearing"
+        "Relational Postgres backend on Supabase: 6 tables, 3 storage buckets, auth with persistent sessions",
+        "Feed built on a single joined query plus optimistic likes with rollback, shipped to the web by a GitHub Actions pipeline"
       ],
-      tech: ["React Native", "Expo", "Supabase", "PostgreSQL"],
+      tech: ["React Native", "Expo", "React 19", "Supabase", "PostgreSQL", "GitHub Actions"],
       github: "https://github.com/KETK3T/CSE-3311-Team-10", live: "",
       detail: {
         meta: [["Course", "CSE 3311 · Software Engineering"], ["Team", "5 students"], ["When", "Mar–Apr 2026"]],
@@ -393,29 +393,34 @@ const SITE = {
         ],
         galleryNote: "Screenshots are from the app running on my laptop with test data. Click one to see it bigger.",
         sections: [
-          ["Why we built it", [
-            "Our team wanted an app that helps you get more out of clothes you already own instead of buying new ones. You take pictures of your clothes, then mix and match them into outfits.",
-            "We also wanted friends to be able to share fits and give each other advice. The annoying thing about outfit pics is you can never tell what someone's actually wearing, so on our app you tag the real items from your closet when you post."
+          ["The problem", [
+            "Most people wear a small slice of what they own and keep buying more. Style Files flips that: it turns the closet you already have into something you can browse, remix and show off.",
+            "Outfit posts online have one big problem: you can never tell what someone is actually wearing. So on Style Files, every post is backed by the poster's actual closet. Tag the pieces you're wearing and they link straight to the real items."
           ]],
-          ["Features", [
-            "Wardrobe: take a photo of a piece of clothing, tag its category, and it's saved to your closet. You can search, favorite or hide items.",
-            "Mix & Match: swipe through tops, bottoms and outerwear to build an outfit, lock the pieces you like, and shuffle the rest.",
-            "Feed: posts show newest first. One Supabase query pulls each post with the poster's profile, likes and comments, so there's no pile of separate requests per post.",
-            "Likes and follows update on screen right away, then save to the database. If the save fails, the feed reloads so it never shows something wrong.",
-            "Posting: upload a photo, write a caption, and tag the items from your wardrobe that you're wearing. Tagged items show up on the post.",
-            "Comments, public profiles, and login with Supabase Auth."
+          ["What it does", [
+            "Digital wardrobe. Snap a photo with the camera or pick one from your gallery. It goes through an upload pipeline that stores the image and saves the item with category, season, occasion, color and brand. You can browse, filter, favorite and hide items.",
+            "Mix & Match. Swipeable carousels for tops, outerwear and bottoms. Lock the pieces you love and hit shuffle to generate new combinations around them.",
+            "Social feed. Posts from the community, newest first, with likes, comments, follows and public profiles.",
+            "Linked posts. When you post a fit, you tag items from your wardrobe, and the post shows those exact pieces.",
+            "Full account flow. Sign up, log in, password reset by email, and profiles with avatars and stats."
           ], true],
-          ["How the data works", [
-            "Everything is in Supabase (Postgres). clothing_items holds the wardrobe. The social side adds social_posts, post_likes, post_comments and follows, and they all point back to the user's profile. Posts point to clothing_items through a list of item IDs. A like is just a row, and unliking deletes it. Follows work the same way. Photos go to Supabase Storage."
+          ["Under the hood", [
+            "Built with React Native and Expo on React 19: 12 screens, a shared design theme and reusable card components, and about 4,600 lines of JavaScript. The same codebase runs natively on iOS and Android and on the web through react-native-web.",
+            "The app is layered. Most data access goes through a service layer (auth, wardrobe, profile, social and an upload pipeline) that wraps the Supabase calls, and a custom useAuth hook subscribes to auth state so the whole app reacts to login and logout.",
+            "The backend is Supabase on PostgreSQL. It's a relational schema with six tables (profiles, clothing_items, social_posts, post_likes, post_comments and follows), and every row points back to the user's profile. Images live in three storage buckets (clothing, profile pictures and post images), with file paths namespaced by user ID.",
+            "The feed loads in one round trip. A single query uses Postgres foreign-key joins to pull each post along with its author's profile, likes and comments, instead of firing separate requests per post.",
+            "Interactions feel instant. Likes use optimistic UI: the screen updates right away and the write happens in the background, and if it fails, the feed resyncs with the server so it never shows a wrong state.",
+            "Sessions survive app restarts. Auth tokens are stored in AsyncStorage and refreshed automatically."
           ]],
-          ["How we worked", [
-            "Five of us shared one repo, with around 60 commits over about six weeks. Each feature got its own branch and was merged with a pull request.",
-            "We built it in iterations. The social tab started with fake posts so we could check the layout early, then got hooked up to the real database, then got comments, tagged items, follows and deleting posts.",
-            "At the end we set up GitHub Actions to build the web version and put it on GitHub Pages every time we pushed."
+          ["How we shipped it", [
+            "Five of us, 61 commits in six weeks (March 10 to April 22, 2026), with features built on 10 branches and merged through pull requests.",
+            "We worked in tight iterations. The social tab started on mock data so we could lock in the layout early, then got wired to the live database, then gained comments, item tagging, follows and post deletion.",
+            "We set up CI/CD with GitHub Actions: every push to master builds the web version and deploys it to GitHub Pages automatically, so there was always a live build to test and demo."
           ]],
-          ["What I'd fix now", [
-            "The feed checks whether you follow each poster with a separate request per person. That should be one request for all of them.",
-            "The feed loads every post at once. That was fine for a class demo, but it needs paging for real use."
+          ["Where it goes next", [
+            "Batch the follow-status lookups into one query, and add cursor-based pagination so the feed scales past a class demo.",
+            "Auto-tag uploads with an image model that detects category and color, so adding clothes takes one tap.",
+            "Outfit suggestions based on season, occasion and what you haven't worn in a while."
           ], true]
         ],
         links: [["Source on GitHub", "https://github.com/KETK3T/CSE-3311-Team-10"], ["Live demo (needs an account)", "https://ketk3t.github.io/CSE-3311-Team-10/"]]
