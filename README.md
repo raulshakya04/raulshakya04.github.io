@@ -27,6 +27,13 @@ My personal site. It's a single HTML file with no framework, no build step and n
 
 This is a simplified 2D version of the ray tracing behind my DT-Radar and RF-Vision research, which uses NVIDIA Sionna in 3D.
 
+**Project case studies.** A project with a `detail` object in `SITE` gets a "Case study →" link. Clicking it sets the URL hash to `#p/<slug>` (for example `#p/style-files`). A `hashchange` listener sees that, renders the case study into a full-screen panel, and locks page scrolling. Because it's driven by the URL, you can send someone straight to one project, and the browser's Back button closes it. Esc, the ✕ button or clicking outside also close it, and `history.replaceState` clears the hash so Back doesn't reopen it.
+- Screenshots scroll sideways (CSS scroll-snap). Each one is tagged "My work" or "Team" so it's clear what I built.
+- Clicking a screenshot opens a lightbox; ← → step through the gallery and Esc closes it.
+- To add a case study for another project, give it a `slug` and a `detail` object (`meta`, `gallery`, `sections`, `links`) and put its images in `images/projects/<slug>/`.
+
+The Style Files screenshots were taken by running the team's app locally with a fake in-memory Supabase client and sample data, since the class project's database isn't available anymore.
+
 **Other details**
 - **Ctrl/⌘ + K command palette** with fuzzy filter and keyboard navigation (↑ ↓ Enter Esc).
 - **Scroll-reveal animations** using IntersectionObserver (no scroll listeners doing layout work).

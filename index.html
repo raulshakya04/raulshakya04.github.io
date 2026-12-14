@@ -197,6 +197,46 @@
   footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; font-family: var(--mono); font-size: 0.72rem; color: var(--dim); }
 
   /* ---------- Command palette ---------- */
+  .proj h3 a:hover { color: var(--signal); }
+  .proj-links .case-link { color: var(--signal); border-color: var(--signal); }
+  .case-bg { position: fixed; inset: 0; z-index: 90; background: rgba(0,0,0,.72); backdrop-filter: blur(6px); display: none; overflow-y: auto; padding: 6vh 20px; }
+  .case-bg.open { display: block; animation: caseIn .25s ease; }
+  @keyframes caseIn { from { opacity: 0; } to { opacity: 1; } }
+  .case { position: relative; max-width: 960px; margin: 0 auto; background: var(--bg-2); border: 1px solid var(--line-2); border-radius: 16px; padding: 48px 48px 40px; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+  .case-close { position: absolute; top: 16px; right: 16px; width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--bg); color: var(--text); font-size: 1rem; cursor: pointer; }
+  .case-close:hover { border-color: var(--signal); color: var(--signal); }
+  .case-head h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.4rem, 5vw, 3.6rem); line-height: 1; margin: 10px 0 14px; }
+  .case-head .desc { color: var(--muted); max-width: 62ch; }
+  .case-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin: 28px 0 32px; padding: 18px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .case-meta dt { font-family: var(--mono); font-size: .68rem; color: var(--dim); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 4px; }
+  .case-meta dd { font-size: .92rem; }
+  .case-gallery { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; scrollbar-width: thin; }
+  .case-gallery figure { flex: 0 0 auto; width: 220px; scroll-snap-align: start; }
+  .case-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .shot { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+  .shot:hover img { border-color: var(--signal); }
+  .shot .who { position: absolute; top: 8px; left: 8px; font-family: var(--mono); font-size: .62rem; text-transform: uppercase; letter-spacing: .05em; padding: 3px 7px; border-radius: 999px; background: rgba(11,11,12,.85); color: var(--muted); border: 1px solid var(--line-2); }
+  .shot .who.mine { color: var(--bg); background: var(--signal); border-color: var(--signal); }
+  .lightbox { position: fixed; inset: 0; z-index: 120; background: rgba(0,0,0,.92); display: none; align-items: center; justify-content: center; gap: 16px; padding: 24px; }
+  .lightbox.open { display: flex; }
+  .lightbox figure { display: flex; flex-direction: column; align-items: center; gap: 12px; max-height: 100%; }
+  .lightbox img { max-height: calc(100vh - 110px); max-width: 86vw; border-radius: 14px; border: 1px solid var(--line-2); }
+  .lightbox figcaption { color: var(--muted); font-size: .88rem; text-align: center; max-width: 60ch; }
+  .lb-btn { width: 44px; height: 44px; flex: 0 0 auto; border-radius: 999px; border: 1px solid var(--line-2); background: var(--bg-2); color: var(--text); font-size: 1.05rem; cursor: pointer; }
+  .lb-btn:hover { border-color: var(--signal); color: var(--signal); }
+  .lb-close { position: absolute; top: 18px; right: 18px; }
+  .case-gallery img { width: 100%; display: block; aspect-ratio: 466 / 940; object-fit: cover; object-position: top; border-radius: 12px; border: 1px solid var(--line-2); background: var(--bg); }
+  .case-gallery figcaption { font-size: .8rem; color: var(--muted); margin-top: 8px; line-height: 1.4; }
+  .case-note { font-family: var(--mono); font-size: .7rem; color: var(--dim); margin: 6px 0 8px; }
+  .case-sec { margin-top: 34px; max-width: 70ch; }
+  .case-sec h3 { font-family: var(--serif); font-weight: 400; font-size: 1.7rem; margin-bottom: 10px; }
+  .case-sec p, .case-sec li { color: var(--muted); font-size: .97rem; }
+  .case-sec p + p { margin-top: 12px; }
+  .case-sec ul { list-style: none; }
+  .case-sec li { position: relative; padding-left: 20px; margin-bottom: 10px; }
+  .case-sec li::before { content: "→"; position: absolute; left: 0; color: var(--signal); font-family: var(--mono); font-size: .85rem; }
+  .case > #caseBody > .chips { margin-top: 34px; }
+  @media (max-width: 700px) { .case { padding: 56px 20px 28px; } .case-gallery figure { width: 170px; } .case-bg { padding: 0; } .case { border-radius: 0; min-height: 100%; } }
   .palette-bg { position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,.6); backdrop-filter: blur(4px); display: none; align-items: flex-start; justify-content: center; padding-top: 16vh; }
   .palette-bg.open { display: flex; }
   .palette { width: min(560px, 92vw); background: var(--bg-2); border: 1px solid var(--line-2); border-radius: 14px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
@@ -321,16 +361,58 @@ const SITE = {
     },
     {
       title: "Style Files",
-      kind: "Full-stack social app",
+      slug: "style-files",
+      kind: "Full-stack social app · Team of 5",
       year: "2026",
       viz: "graph",
-      description: "A social wardrobe app that turns a photo feed into an item-level styling platform: every outfit links to real pieces in someone's digital closet.",
+      description: "The social tab of a wardrobe app we built for Software Engineering. You post an outfit and tag the actual clothes from your closet. I was in charge of the social part.",
       highlights: [
-        "Supabase backend with real-time interactions, secure auth and follower graphs",
-        "Real-time data bridge linking community feeds to users' wardrobes"
+        "Built the feed, likes, follows and comments on Supabase",
+        "Posts link to items in your wardrobe, so people can see exactly what you're wearing"
       ],
-      tech: ["React Native", "Expo", "Supabase", "SQL"],
-      github: "", live: ""
+      tech: ["React Native", "Expo", "Supabase", "PostgreSQL"],
+      github: "https://github.com/KETK3T/CSE-3311-Team-10", live: "",
+      detail: {
+        meta: [["Course", "CSE 3311 · Software Engineering"], ["Team", "5 students"], ["When", "Mar–Apr 2026"], ["My part", "Social features"]],
+        gallery: [
+          ["images/projects/style-files/social-feed.jpg", "The feed. The little cards on the right are the items tagged in the post.", "mine"],
+          ["images/projects/style-files/link-items.jpg", "Making a post and tagging clothes from your wardrobe.", "mine"],
+          ["images/projects/style-files/comments.jpg", "Comments.", "mine"],
+          ["images/projects/style-files/public-profile.jpg", "Someone else's profile, opened from the feed.", "team"],
+          ["images/projects/style-files/wardrobe.jpg", "Your wardrobe, sorted by category.", "team"],
+          ["images/projects/style-files/mixer.jpg", "Mix & Match. Swipe each row or hit shuffle.", "team"],
+          ["images/projects/style-files/profile.jpg", "Your own profile.", "team"],
+          ["images/projects/style-files/welcome.jpg", "Welcome screen.", "team"],
+          ["images/projects/style-files/login.jpg", "Login.", "team"]
+        ],
+        galleryNote: "Screenshots are from the app running on my laptop with test data. Click one to see it bigger.",
+        sections: [
+          ["Why we built it", [
+            "Our team wanted an app that helps you get more out of clothes you already own instead of buying new ones. You take pictures of your clothes, then mix and match them into outfits.",
+            "We also wanted friends to be able to share fits and give each other advice, and that's the part I built. The annoying thing about outfit pics is you can never tell what someone's actually wearing, so on our app you tag the real items from your closet when you post."
+          ]],
+          ["What I built", [
+            "The feed. Posts show newest first, and one Supabase query pulls each post with the poster's profile, likes and comments, so I didn't need a bunch of separate requests per post.",
+            "Likes and follows. They update on screen right away, then save to the database. If the save fails, the feed reloads so it doesn't show something wrong.",
+            "The comments screen.",
+            "Posting outfits, together with a teammate: upload the photo, write a caption, and pick items from your wardrobe to tag.",
+            "Showing the tagged items on each post."
+          ], true],
+          ["How the data works", [
+            "The social side uses four tables: social_posts, post_likes, post_comments and follows. They all point back to the user's profile, and posts point to the team's clothing_items table through a list of item IDs. A like is just a row, and unliking deletes it. Follows work the same way."
+          ]],
+          ["How we worked as a team", [
+            "There were five of us in one repo, with around 60 commits over about six weeks. Each feature got its own branch and was merged with a pull request.",
+            "I did the social tab in three passes. The first used fake posts so the team could check the layout early. The second hooked it up to the real database. The third added comments, tagged items, follows and deleting posts.",
+            "At the end, a teammate set up GitHub Actions to build the web version and put it on GitHub Pages every time we pushed."
+          ]],
+          ["What I'd fix now", [
+            "The feed checks whether you follow each poster with a separate request per person. That should be one request for all of them.",
+            "The feed loads every post at once. That was fine for a class demo, but it needs paging for real use."
+          ], true]
+        ],
+        links: [["Source on GitHub", "https://github.com/KETK3T/CSE-3311-Team-10"], ["Live demo (needs an account)", "https://ketk3t.github.io/CSE-3311-Team-10/"]]
+      }
     },
     {
       title: "Drone Acoustic Classifier",
@@ -543,6 +625,19 @@ const SITE = {
 
 <footer><div class="wrap"><span id="footL"></span><span>Hero: a live 2D ray-tracing sim, written from scratch</span></div></footer>
 
+<div class="case-bg" id="caseBg">
+  <article class="case" role="dialog" aria-modal="true" aria-labelledby="caseTitle">
+    <button class="case-close" id="caseClose" aria-label="Close case study">✕</button>
+    <div id="caseBody"></div>
+  </article>
+</div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer">
+  <button class="lb-btn lb-close" id="lbClose" aria-label="Close">✕</button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous">←</button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button class="lb-btn lb-next" id="lbNext" aria-label="Next">→</button>
+</div>
+
 <div class="palette-bg" id="paletteBg">
   <div class="palette" role="dialog" aria-label="Command menu">
     <input id="paletteInput" placeholder="Where to?" autocomplete="off" />
@@ -673,11 +768,12 @@ const SITE = {
         <span class="label" style="color:var(--dim)">${esc(p.year)}</span>
       </div>
       <div>
-        <h3>${esc(p.title)}</h3>
+        <h3>${p.detail ? `<a href="#p/${esc(p.slug)}">${esc(p.title)}</a>` : esc(p.title)}</h3>
         <p class="desc">${esc(p.description)}</p>
         <ul>${p.highlights.map(h => `<li>${esc(h)}</li>`).join("")}</ul>
         <div class="chips">${p.tech.map(t => `<span class="chip">${esc(t)}</span>`).join("")}</div>
-        ${(p.github || p.live) ? `<div class="proj-links">
+        ${(p.github || p.live || p.detail) ? `<div class="proj-links">
+          ${p.detail ? `<a class="case-link" href="#p/${esc(p.slug)}">Case study →</a>` : ""}
           ${p.github ? `<a href="${esc(p.github)}" target="_blank" rel="noopener">Source ↗</a>` : ""}
           ${p.live ? `<a href="${esc(p.live)}" target="_blank" rel="noopener">${p.live.includes("arxiv") ? "Paper" : "Live"} ↗</a>` : ""}
         </div>` : ""}
@@ -872,6 +968,87 @@ const SITE = {
     else if (e.key === "Enter") { e.preventDefault(); run(active); }
   });
   if (/Mac|iPhone|iPad/.test(navigator.platform)) $("kbdBtn").textContent = "⌘ K";
+
+  /* ---------- Project case studies (#p/<slug>) ---------- */
+  const caseBg = $("caseBg"), caseBody = $("caseBody");
+  let lastFocus = null;
+  const renderCase = (p) => {
+    const d = p.detail;
+    caseBody.innerHTML = `
+      <header class="case-head">
+        <span class="label">${esc(p.kind)}</span>
+        <h2 id="caseTitle">${esc(p.title)}</h2>
+        <p class="desc">${esc(p.description)}</p>
+        <div class="case-actions">${d.links.map(([l, u], i) => `<a class="btn${i === 0 ? " solid" : ""}" href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`).join("")}</div>
+        <dl class="case-meta">${d.meta.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+      </header>
+      <div class="case-gallery">${d.gallery.map(([src, cap, who], i) => `
+        <figure><button class="shot" data-i="${i}" aria-label="Enlarge: ${esc(cap)}"><img src="${esc(src)}" alt="${esc(cap)}" loading="lazy">${who ? `<span class="who ${who}">${who === "mine" ? "My work" : "Team"}</span>` : ""}</button><figcaption>${esc(cap)}</figcaption></figure>`).join("")}
+      </div>
+      ${d.galleryNote ? `<p class="case-note">${esc(d.galleryNote)}</p>` : ""}
+      ${d.sections.map(([h, paras, list]) => `
+        <div class="case-sec"><h3>${esc(h)}</h3>
+          ${list ? `<ul>${paras.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : paras.map(t => `<p>${esc(t)}</p>`).join("")}
+        </div>`).join("")}
+      <div class="chips">${p.tech.map(t => `<span class="chip">${esc(t)}</span>`).join("")}</div>
+      <div class="proj-links">${d.links.map(([l, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`).join("")}</div>`;
+  };
+  const openCase = () => {
+    const m = location.hash.match(/^#p\/([\w-]+)$/);
+    const p = m && S.projects.find(x => x.slug === m[1] && x.detail);
+    if (!p) { if (caseBg.classList.contains("open")) hideCase(); return; }
+    if (!caseBg.classList.contains("open")) lastFocus = document.activeElement;
+    renderCase(p);
+    caseBg.classList.add("open");
+    caseBg.scrollTop = 0;
+    document.body.style.overflow = "hidden";
+    $("caseClose").focus({ preventScroll: true });
+  };
+  const hideCase = () => {
+    caseBg.classList.remove("open");
+    document.body.style.overflow = "";
+    if (lastFocus) lastFocus.focus({ preventScroll: true });
+  };
+  const closeCase = () => {
+    // Replace the #p/... entry so Back doesn't reopen it, and keep the reader where they were.
+    history.replaceState(null, "", location.pathname + location.search);
+    hideCase();
+  };
+  window.addEventListener("hashchange", openCase);
+  $("caseClose").addEventListener("click", closeCase);
+  caseBg.addEventListener("click", e => { if (e.target === caseBg) closeCase(); });
+
+  /* Lightbox: click a screenshot to view it large; arrows step through the gallery. */
+  const lb = $("lightbox"), lbImg = $("lbImg"), lbCap = $("lbCap");
+  let shots = [], shotI = 0;
+  const showShot = (i) => {
+    shotI = (i + shots.length) % shots.length;
+    const [src, cap] = shots[shotI];
+    lbImg.src = src; lbImg.alt = cap;
+    lbCap.textContent = `${shotI + 1} / ${shots.length} · ${cap}`;
+  };
+  const openShot = (i) => {
+    const m = location.hash.match(/^#p\/([\w-]+)$/);
+    shots = S.projects.find(x => x.slug === m[1]).detail.gallery;
+    showShot(i); lb.classList.add("open"); $("lbClose").focus({ preventScroll: true });
+  };
+  const closeShot = () => lb.classList.remove("open");
+  caseBody.addEventListener("click", e => { const b = e.target.closest(".shot"); if (b) openShot(+b.dataset.i); });
+  $("lbClose").addEventListener("click", closeShot);
+  $("lbPrev").addEventListener("click", () => showShot(shotI - 1));
+  $("lbNext").addEventListener("click", () => showShot(shotI + 1));
+  lb.addEventListener("click", e => { if (e.target === lb) closeShot(); });
+
+  document.addEventListener("keydown", e => {
+    if (lb.classList.contains("open")) {
+      if (e.key === "Escape") closeShot();
+      else if (e.key === "ArrowRight") showShot(shotI + 1);
+      else if (e.key === "ArrowLeft") showShot(shotI - 1);
+      return;
+    }
+    if (e.key === "Escape" && caseBg.classList.contains("open")) closeCase();
+  });
+  openCase();
 })();
 </script>
 </body>
