@@ -402,16 +402,66 @@ const SITE = {
     },
     {
       title: "MARS",
-      kind: "Autonomous UAV–UGV search & rescue · Senior Design",
+      slug: "mars",
+      kind: "Autonomous UAV–UGV search & rescue · Senior Design · Team of 12 · In progress",
       year: "2026–27",
       viz: "landing",
-      description: "A ground robot that carries a drone into the field, launches it to search, and lands it back on its deck. The ground and air vehicles coordinate autonomously.",
+      description: "Maverick Aerial and Rover Systems: a tracked rover that carries a drone into the field, launches it to search for missing people, and will land it back on its own deck. We're rebuilding the rover from an old Jaguar V4 and designing the two vehicles to work as one team.",
       highlights: [
-        "Restoring a Jaguar V4 tracked UGV as the drone's launch base: Raspberry Pi 5, ESP32 motor control and a remote e-stop",
-        "Developing ROS 2 and ArduPilot/MAVLink autonomy in Gazebo for UAV–UGV coordination and AprilTag precision landing"
+        "Bringing a retired Jaguar V4 tracked rover back to life: stripped and traced the old wiring, then got it driving wirelessly on new controls",
+        "Developing ROS 2 and ArduPilot/MAVLink autonomy in Gazebo, aimed at UAV–UGV coordination and AprilTag precision landing"
       ],
-      tech: ["ROS 2", "ArduPilot", "MAVLink", "Gazebo", "Raspberry Pi", "ESP32"],
-      github: "", live: ""
+      tech: ["ROS 2", "ArduPilot", "MAVLink", "Gazebo", "Raspberry Pi", "ESP32", "Python", "AprilTag"],
+      github: "", live: "",
+      detail: {
+        cta: "See the project",
+        meta: [["Course", "Senior Design I + II · UT Arlington"], ["Team", "12 students, 4 subteams"], ["Supervisor", "Prof. Chris Conly"], ["Status", "In progress · Final demo May 2027"]],
+        wideGallery: true,
+        gallery: [
+          ["images/projects/mars/rover.jpg", "Our Jaguar V4 rover in the lab: rubber tracks, climbing flippers, and an aluminum frame on top."],
+          ["images/projects/mars/gazebo.jpg", "A simulated drone in the air in Gazebo. We test autonomy here before it goes anywhere near real propellers."],
+          ["images/projects/mars/flight-controller.jpg", "The Cube Orange flight controller on one of our drones. This is the part that actually flies it."],
+          ["images/projects/mars/system-overview.jpg", "The full system: an operator, a rover that acts as the mobile base, and a drone that searches from the air."],
+          ["images/projects/mars/rover-electronics.jpg", "The rover's control design from our project charter: an onboard computer talks to an ESP32, which drives the tracks and flippers. Exact parts are still being finalized."],
+          ["images/projects/mars/vehicles.jpg", "What each vehicle is responsible for, and what passes between them."],
+          ["images/projects/mars/concept.jpg", "The idea in one picture: the drone rides on the rover and lands back on it."]
+        ],
+        galleryNote: "Photos and simulation are from our lab. Diagrams are from our project charter. Click one to see it bigger.",
+        sections: [
+          ["The problem", [
+            "Search and rescue in the U.S. leans heavily on volunteers, who have to cover huge areas on foot in bad weather and rough terrain. Drones help, but a small drone spends much of its battery flying out from base and back again.",
+            "Our answer is to move the base. A rover drives the drone to each search area, so the battery goes into searching instead of commuting. And by modernizing a retired robot on a $3,000 department budget, we're trying to keep it within reach of volunteer teams."
+          ]],
+          ["What we've done so far", [
+            "Took the Jaguar V4 apart, traced every connection, removed the obsolete wiring and cleaned up the chassis, tracks and electronics bay.",
+            "Brought the drivetrain back: an ESP32 sends commands to two Sabertooth motor drivers, one for the tracks and one for the flippers, with a Raspberry Pi as the host.",
+            "Got the rover driving wirelessly.",
+            "Evaluated an S500 drone, then chose a Tarot 680 Pro hexacopter for the room and lift to carry a camera, computer and radios.",
+            "Set up Gazebo with ArduPilot drone models, so we can try flights in simulation first.",
+            "Wrote the project charter and a 51-page requirements spec covering the rover, drone, autonomy, computer vision and safety."
+          ], true],
+          ["How it will work", [
+            "The operator draws a search area on a map. The system splits it into a grid and picks stops for the rover.",
+            "The rover drives to each stop, avoiding obstacles with a depth camera, GPS, IMU and wheel odometry.",
+            "The drone takes off from the rover's deck and flies a search pattern over its part of the grid.",
+            "Onboard computer vision looks for people and reports a location, a confidence score and an image to the operator.",
+            "The drone returns by GPS, then uses an AprilTag on the deck to line up its landing. The rover moves on and the cycle repeats."
+          ], true],
+          ["Under the hood", [
+            "The rover is the mission coordinator, but it never flies the drone directly. It sends high-level requests like \"take off\" or \"search this area\" over ROS 2, and the drone's own mission manager checks each one and can refuse it. ArduPilot, through MAVROS and MAVLink, handles the actual flying.",
+            "Losing the connection is treated as normal, not as a disaster. The design has the drone keep searching, store detections onboard and sync them once the link is back.",
+            "Safety is designed in from the start: an emergency stop that cuts the motors without relying on software, a watchdog that halts the rover if commands stop arriving, and a deliberate re-arm before it can move again."
+          ]],
+          ["Where it goes next", [
+            "Assemble the Tarot 680 Pro and run the first flight tests. Our target is at least 15 minutes of flight with 20% battery to spare.",
+            "Prove out missions in Gazebo before trying them on real hardware.",
+            "Add autonomous navigation and obstacle avoidance to the rover.",
+            "Land the drone on the rover's deck by AprilTag, the hardest part of the project.",
+            "Bring it all together for a full search-and-rescue demo in May 2027."
+          ], true]
+        ],
+        links: []
+      }
     },
     {
       title: "Style Files",
