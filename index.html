@@ -309,7 +309,7 @@ const SITE = {
   lead: "CS at UT Arlington. I build full-stack products and machine-learning systems, and do research on wireless sensing, computer vision and robotics at the TWiST Lab.",
 
   stats: [
-    ["97.3", "%", "mAP50 on aerial object detection, +10.2% over baseline"],
+    ["97.3", "%", "mAP50 on aerial object detection, up from an 87.1% baseline"],
     ["94.8", "%", "Top-1 accuracy classifying drones by sound alone"],
     ["3", "", "Papers at IEEE ICC, IEEE WoWMoM and on arXiv"],
     ["3.80", "", "GPA · Dean's List · Nokia award recipient"]
@@ -507,17 +507,65 @@ const SITE = {
     },
     {
       title: "Resilient Aerial Detection",
-      kind: "Computer vision · Research",
+      slug: "aerial-detection",
+      kind: "Computer vision · REU research, Spring 2026",
       year: "2026",
       viz: "detect",
-      description: "Multi-model object detection for aerial surveillance, built to keep working when sensors fail and to catch targets only a few pixels wide.",
+      description: "Finding targets only a few pixels wide in 4K aerial video. We turned 11,000+ hand-labeled frames into a training pipeline, ran 10 YOLOv8 experiments across three model sizes, and cut missed targets from about 18% to under 4%.",
       highlights: [
-        "97.3% mAP50 (+10.2% over baseline) and 96.6% precision on unseen test environments",
+        "97.3% mAP50 on the validation set, up from 87.1%, with 96.6% precision and 96.3% recall",
         "Automated pipeline converting 11,000+ HD frames of Scalabel annotations to YOLO format",
-        "Memory-optimized training that scales batch size dynamically to fit strict VRAM limits"
+        "Tuned batch size and input resolution to train high-resolution models within a 20 GB GPU"
       ],
-      tech: ["Python", "PyTorch", "YOLOv8 N / M / L"],
-      github: "", live: ""
+      tech: ["Python", "PyTorch", "YOLOv8 N / M / L", "CUDA", "Scalabel"],
+      github: "", live: "",
+      detail: {
+        cta: "See the research",
+        meta: [["Lab", "TWiST Lab · UT Arlington"], ["Program", "REU, Spring 2026"], ["Team", "Raul Shakya, Aavash Kharel"], ["Mentor", "Dr. Debashri Roy"]],
+        wideGallery: true,
+        gallery: [
+          ["images/projects/aerial-detection/results-table.jpg", "Baseline vs. final model. Recall gained the most: 81.6% to 96.3%."],
+          ["images/projects/aerial-detection/metrics-zoom.jpg", "Final model up close: precision, recall and mAP over 250 epochs of training."],
+          ["images/projects/aerial-detection/confusion.jpg", "Normalized confusion matrix for the final model. Each class is found 97–98% of the time, and classes are almost never mixed up."],
+          ["images/projects/aerial-detection/pipeline.jpg", "The pipeline, from raw video to a deployed detector."],
+          ["images/projects/aerial-detection/curves-final.jpg", "Full training curves for the final model."],
+          ["images/projects/aerial-detection/curves-baseline.jpg", "The baseline's curves, for comparison. It levels off around 87% mAP50."],
+          ["images/projects/aerial-detection/target-size.jpg", "How small the targets are: most boxes cover about 1% of the frame's width and 3% of its height."],
+          ["images/projects/aerial-detection/class-counts.jpg", "Labeled boxes per class in the baseline's training set. X5 has about three times as many as X1 or X2."]
+        ],
+        galleryNote: "Figures are from our REU poster. Click one to see it bigger.",
+        sections: [
+          ["The problem", [
+            "Off-the-shelf detectors know cars and people. They don't know the custom targets our lab works with, and they struggle when a target is a tiny speck in a 4K aerial frame. Shrink that frame to a normal training size and a typical target is only about 7 by 15 pixels.",
+            "We set out to train a detector that finds four target classes (X1, X2, X3 and X5) reliably. It's the vision half of a bigger idea: a system that still works when one of its sensors doesn't."
+          ]],
+          ["What we built", [
+            "Annotation pipeline: a Python tool that reads Scalabel's nested JSON, pulls out every bounding box, and converts pixel coordinates into the normalized format YOLO expects, across 11,000+ frames.",
+            "Automatic dataset split: a seeded shuffle that sorts images and their labels into 80% training and 20% validation.",
+            "Experiment program: 10 training runs covering YOLOv8 Nano, Medium and Large at different image sizes, batch sizes and training lengths.",
+            "Run comparison tool: a script that walks the training folder, reads each run's settings and per-epoch metrics, and lines them up in one table so we could pick a winner from data.",
+            "Deployment check: we ran the final weights on separate video footage to see the detector draw its boxes in practice."
+          ], true],
+          ["Under the hood", [
+            "Small targets need resolution, and resolution eats memory. Raising the input size to 1280 crashed our NVIDIA RTX A4500 with out-of-memory errors right away. We worked the batch size down from 32 to 16 to 8 until high-resolution training fit on the card.",
+            "Everything ran on a dedicated Ubuntu workstation with CUDA-enabled PyTorch and Ultralytics YOLOv8. The final model trained for 250 epochs over 50 hours, against 11 hours for the baseline."
+          ]],
+          ["Key results", [
+            "97.3% mAP50, up 10.2 points from the 87.1% baseline.",
+            "96.3% recall, up 14.7 points. Missed targets dropped from about 18% to under 4%.",
+            "96.6% precision, up 8 points, so catching more targets didn't cost us more false alarms.",
+            "52.5% mAP50-95, up 12.4 points. This stricter score rewards tight boxes, which is hard when the target is this small.",
+            "All four classes detected at 97–98%, even though some had a third as many labels as others.",
+            "All scores are on our 20% validation split."
+          ], true],
+          ["Where it goes next", [
+            "Split by whole video instead of by frame. Neighboring frames look alike, so holding out entire videos is a tougher and fairer test.",
+            "Stop training earlier. Accuracy leveled off well before epoch 250, which would save a lot of GPU hours.",
+            "Pair vision with sound. That idea became our next project, the Drone Acoustic Classifier."
+          ], true]
+        ],
+        links: []
+      }
     },
     {
       title: "DT-Radar",

@@ -58,3 +58,5 @@ Then open http://localhost:5500
 - Content: the `SITE` object at the top of `index.html`
 - Colors: CSS variables in `:root` (`--signal` is the orange accent)
 - Photos: `images/` (keep them under ~200 KB each)
+
+The Resilient Aerial Detection case study also uses `wideGallery`. Its figures are crops from the Spring 2026 REU poster. Scores are from the validation split, so don't describe them as "unseen" data. The aerial footage itself is left out because it's lab data.
