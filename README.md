@@ -60,3 +60,5 @@ Then open http://localhost:5500
 - Photos: `images/` (keep them under ~200 KB each)
 
 The Resilient Aerial Detection case study also uses `wideGallery`. Its figures are crops from the Spring 2026 REU poster. Scores are from the validation split, so don't describe them as "unseen" data. The aerial footage itself is left out because it's lab data.
+
+The Multimodal Semantic Sensing (FUSE-SDR) case study uses figures from the team's October 2026 kickoff deck and December 2026 mid-project report. It's in progress: sensor fusion, acoustic sensing, RF motion sensing and the operator dashboard were still planned as of that report, so only describe them as working once they are. Don't publish the report itself; it contains teammates' resumes and contact details.

@@ -345,17 +345,60 @@ const SITE = {
   projects: [
     {
       title: "Multimodal Semantic Sensing",
-      kind: "SDR challenge team · UTA × University of Nebraska Omaha",
+      slug: "semantic-sensing",
+      kind: "AFRL University SDR Challenge · UTA × University of Nebraska Omaha · In progress",
       year: "2026–27",
       viz: "fusion",
-      description: "A real-time situational-awareness system that keeps detecting people when the camera can't see. It fuses video, audio and passive RF sensing, then sends compact event metadata over a dedicated USRP link instead of streaming raw video.",
+      description: "FUSE-SDR is a system we're building to keep detecting people when the camera can't see. It will combine video, sound and radio sensing, then send short event reports over software-defined radios instead of streaming everything. One semester in, we have live video running between two radios.",
       highlights: [
-        "Building the operator dashboard: live detections, per-sensor confidence and link health",
-        "Packet-delivery monitoring for the semantic-communication link",
-        "Testbed bring-up on four NI USRP B210 radios with GNU Radio/UHD, and live-demo prep"
+        "Live camera video sent from one USRP radio to another and played back on a second workstation",
+        "Three-radio testbed running GNU Radio and UHD, growing to four for the final demo",
+        "First radio-based position estimates, for both a still and a moving transmitter"
       ],
-      tech: ["Python", "GNU Radio", "UHD", "USRP B210", "YOLO"],
-      github: "", live: ""
+      tech: ["Python", "GNU Radio", "UHD", "USRP B210", "OFDM", "FFmpeg", "YOLO"],
+      github: "", live: "",
+      detail: {
+        cta: "See the project",
+        meta: [["Challenge", "AFRL University SDR Challenge 2026–27"], ["Team", "TWiST · 4 students, UTA + UNO"], ["Mentor", "Dr. Debashri Roy"], ["Status", "In progress · Final demo April 2027"]],
+        wideGallery: true,
+        gallery: [
+          ["images/projects/semantic-sensing/live-video.jpg", "Live video over radio: the laptop in front films, and the one across the room plays the received stream."],
+          ["images/projects/semantic-sensing/testbed.jpg", "The testbed: three USRP B210 radios, two Ubuntu workstations and an OctoClock for timing."],
+          ["images/projects/semantic-sensing/architecture.jpg", "The full system we're building toward: three sensors, one fused decision, and a radio link to the operator."],
+          ["images/projects/semantic-sensing/spectrum.jpg", "A received signal near 915 MHz, standing well above the noise floor."],
+          ["images/projects/semantic-sensing/loopback.jpg", "Software test of the radio link: every packet recovered, even with simulated noise and frequency offset."],
+          ["images/projects/semantic-sensing/localization.jpg", "Early position estimates for a still (left) and moving (right) transmitter. Red stars are receivers. These are rough first results, not accurate tracking yet."],
+          ["images/projects/semantic-sensing/video-pipeline.jpg", "How video gets from the camera on one side to the screen on the other."],
+          ["images/projects/semantic-sensing/kickoff-bench.jpg", "The first bench setup, back at kickoff in October."]
+        ],
+        galleryNote: "Figures are from our team's kickoff deck and mid-project report. Click one to see it bigger.",
+        sections: [
+          ["The problem", [
+            "Cameras are great until it's dark, smoky, or something is in the way. Sound and radio signals still get through, so a system that uses all three can keep track of people when the video goes bad.",
+            "The second problem is bandwidth. Streaming raw video, audio and radio data is expensive, and an operator mostly needs to know what happened and how sure the system is. So we want to send the meaning, not the raw data."
+          ]],
+          ["What works so far", [
+            "Live video over radio: a laptop camera feed is compressed, sent over the air between two USRP radios, and played on a separate workstation.",
+            "Radio testbed: three USRP B210 radios on two Ubuntu workstations, set up with GNU Radio, UHD and Python.",
+            "Link validation: in software, the radio link recovered all 81 of 81 test packets, including with simulated noise and frequency offsets up to 5 kHz.",
+            "Signal capture tools: spectrum monitoring and raw IQ recording, so we can inspect a signal even when decoding fails.",
+            "First localization tests: the pipeline estimates where a transmitter is from three receiver positions. It runs end to end, but it isn't accurate enough for real tracking yet."
+          ], true],
+          ["Under the hood", [
+            "The video path uses FFmpeg for H.264 compression and MPEG transport stream packaging. For the radio link we started from an open-source SDR video project with an OFDM modem: a 64-point FFT, a 16-sample cyclic prefix, BPSK headers, QPSK payloads and CRC checks.",
+            "Passing in software didn't mean it worked in the air. Our first hardware tests hit packet sync failures and receiver buffer errors. We recorded 2.5 million raw IQ samples, studied the waveform offline, and worked through it until live video came across.",
+            "Localization taught us a hardware limit. At 61.44 million samples per second, one sample on a B210 covers about 4.9 meters of signal travel, which is bigger than our test area. Better clock sync and sub-sample timing are the way forward."
+          ]],
+          ["Where it goes next", [
+            "Record synchronized video, audio and radio data in normal light, low light and with the camera blocked.",
+            "Train a detector for each sensor: YOLO for people, a spectrogram network for sounds, and a motion classifier for radio.",
+            "Fuse them by confidence, so the system leans less on the camera when visibility drops and says \"uncertain\" when the evidence conflicts.",
+            "Send compact event reports to an operator dashboard. Our target is at least 90% delivery with at least half the data of continuous streaming.",
+            "Show it running live at the AFRL challenge in April 2027, if our team is selected."
+          ], true]
+        ],
+        links: []
+      }
     },
     {
       title: "MARS",
